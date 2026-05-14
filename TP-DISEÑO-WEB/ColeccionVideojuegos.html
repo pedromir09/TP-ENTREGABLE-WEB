@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">  <!--//Define la codificación de caracteres del documento. UTF-8 permite mostrar correctamente tildes, ñ y símbolos especiales.-->
+    <title>Colección de Videojuegos</title>
+    <link rel='stylesheet' href='https://code.jquery.com/ui/1.11.1/themes/smoothness/jquery-ui.css'> <!--Importa los estilos CSS de jQuery UI (tema "smoothness"), que da apariencia visual a componentes como botones, diálogos o sliders de jQuery UI.-->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet"> <!--Importa dos fuentes de Google Fonts: arcade, retro-->
+    <link rel="stylesheet" href="estilos.css"> <!--vincula el css con el html -->
+    <script src='https://code.jquery.com/jquery-1.12.4.js'></script> <!--Carga la librería jQuery, que simplifica la manipulación del DOM, eventos y peticiones AJAX con JavaScript.-->
+    <script src='https://code.jquery.com/ui/1.12.1/jquery-ui.js'></script> <!--Carga jQuery UI, que extiende jQuery con componentes de interfaz como acordeones, pestañas, drag & drop, datepickers, etc.-->
+
+    <script>
+        // URL de la API
+        const url = 'https://69fd0be530ad0a6fd1c070de.mockapi.io/api/videojuegos'
+
+        // Cuando carga la página oculto el popUp y traigo los videojuegos
+        window.onload = function () {
+            $('#popUp').hide()
+            traerVideojuegos()
+        }
+
+        // ========================
+        // PROMESAS (llamadas a la API)
+        // ========================
+
+        // GET — traigo todos los videojuegos
+        function cargarVideojuegos() {
+            return new Promise(function (resolve, reject) {
+                var request = new XMLHttpRequest()
+                request.open('GET', url)
+                request.responseType = 'json'
+                request.onload = function () {
+                    if (request.status == 200) {
+                        resolve(request.response)
+                    } else {
+                        reject(Error(request.statusText))
+                    }
+                }
+                request.onerror = function () {
+                    reject(Error('Error: unexpected network error.'))
+                }
+                request.send()
+            })
+        }
+
+        // POST — agrego un nuevo videojuego con los datos del formulario
+        function agregarVideojuego() {
+            return new Promise(function (resolve, reject) {
+                var request = new XMLHttpRequest()
+                request.open('POST', url)
+                request.setRequestHeader('Content-Type', 'application/json')
+                var objeto = JSON.stringify({
+                    'Titulo': document.getElementById('titulo').value,
+                    'Genero': document.getElementById('genero').value,
+                    'Plataforma': document.getElementById('plataforma').value,
+                    'Desarrolladora': document.getElementById('desarrolladora').value,
+                    'AnioLanzamiento': document.getElementById('anio').value,
+                    'Precio': document.getElementById('precio').value,
+                    'ModoJuego': document.getElementById('modo').value
+                })
+                request.onload = function () {
+                    if (request.status == 201) {
+                        resolve(request.response)
+                    } else {
+                        reject(Error(request.statusText))
+                    }
+                }
+                request.onerror = function () {
+                    reject(Error('Error: unexpected network error.'))
+                }
+                request.send(objeto)
+            })
+        }
+
+        // DELETE — elimino un videojuego por su id
+        function eliminarVideojuego(id) {
+            return new Promise(function (resolve, reject) {
+                var request = new XMLHttpRequest()
+                request.open('DELETE', url + `/${id}`)
+                request.onload = function () {
+                    if (request.status == 200) {
+                        resolve(request.response)
+                    } else {
+                        reject(Error(request.statusText))
+                    }
+                }
+                request.onerror = function () {
+                    reject(Error('Error: unexpected network error.'))
+                }
+                request.send()
+            })
+        }
+
+        // PUT — modifico un videojuego existente con los datos del popUp
+        function modificarVideojuego() {
+            return new Promise(function (resolve, reject) {
+                var request = new XMLHttpRequest()
+                request.open('PUT', url + `/${document.getElementsByName('id2')[0].value}`)
+                request.setRequestHeader('Content-Type', 'application/json')
+                var objeto = JSON.stringify({
+                    'Titulo': document.getElementsByName('titulo2')[0].value,
+                    'Genero': document.getElementsByName('genero2')[0].value,
+                    'Plataforma': document.getElementsByName('plataforma2')[0].value,
+                    'Desarrolladora': document.getElementsByName('desarrolladora2')[0].value,
+                    'AnioLanzamiento': document.getElementsByName('anio2')[0].value,
+                    'Precio': document.getElementsByName('precio2')[0].value,
+                    'ModoJuego': document.getElementsByName('modo2')[0].value
+                })
+                request.onload = function () {
+                    if (request.status == 200) {
+                        resolve(request.response)
+                    } else {
+                        reject(Error(request.statusText))
+                    }
+                }
+                request.onerror = function () {
+                    reject(Error('Error: unexpected network error.'))
+                }
+                request.send(objeto)
+            })
+        }
+
+        // ========================
+        // FUNCIONES QUE CONSUMEN LAS PROMESAS
+        // ========================
+
+        // Traigo todos los videojuegos y los muestro en la tabla
+        function traerVideojuegos() {
+            cargarVideojuegos().then(response => {
+                var tbody = document.querySelector('tbody')
+                tbody.innerHTML = ''
+                response.forEach(objeto => {
+                    insertarFila(objeto, true)
+                })
+                actualizarContador()
+            }).catch(reason => {
+                console.error(reason)
+            })
+        }
+
+        // Valido que todos los campos estén completos y guardo el nuevo videojuego
+        function guardarVideojuego() {
+            var campos = ['titulo','genero','plataforma','desarrolladora','anio','precio','modo']
+            var todosCompletos = campos.every(id => document.getElementById(id).value.trim() !== '')
+            if (!todosCompletos) {
+                mostrarMensaje('⚠ COMPLETÁ TODOS LOS CAMPOS')
+                return
+            }
+            agregarVideojuego().then((response) => {
+                var objeto = JSON.parse(response)
+                insertarFila(objeto, true)
+                actualizarContador()
+                mostrarMensaje('')
+            }).catch(reason => {
+                console.error(reason)
+            })
+        }
+
+        // Elimino el videojuego de la API y lo saco de la tabla
+        function borrarVideojuego(objeto) {
+            if (!confirm(`¿Seguro que querés eliminar "${objeto.Titulo}"?`)) return
+            eliminarVideojuego(objeto.id).then(() => {
+                var filas = document.querySelectorAll('tr')
+                filas.forEach(fila => {
+                    if (fila.getAttribute('id') === objeto.id) {
+                        fila.remove()
+                        limpiarInputs()
+                        actualizarContador()
+                    }
+                })
+            }).catch(reason => {
+                console.error(reason)
+            })
+        }
+
+        // Valido los campos del popUp y actualizo el videojuego en la API y en la tabla
+        function actualizarVideojuego() {
+            var campos = ['titulo2','genero2','plataforma2','desarrolladora2','anio2','precio2','modo2']
+            var todosCompletos = campos.every(name => document.getElementsByName(name)[0].value.trim() !== '')
+            if (!todosCompletos) return
+            modificarVideojuego().then(() => {
+                var filas = document.querySelectorAll('tr')
+                filas.forEach(fila => {
+                    if (fila.getAttribute('id') === document.getElementsByName('id2')[0].value) {
+                        var objeto = JSON.stringify({
+                            'id': document.getElementsByName('id2')[0].value,
+                            'Titulo': document.getElementsByName('titulo2')[0].value,
+                            'Genero': document.getElementsByName('genero2')[0].value,
+                            'Plataforma': document.getElementsByName('plataforma2')[0].value,
+                            'Desarrolladora': document.getElementsByName('desarrolladora2')[0].value,
+                            'AnioLanzamiento': document.getElementsByName('anio2')[0].value,
+                            'Precio': document.getElementsByName('precio2')[0].value,
+                            'ModoJuego': document.getElementsByName('modo2')[0].value
+                        })
+                        // Actualizo cada celda con los nuevos valores
+                        fila.cells[1].innerHTML = document.getElementsByName('titulo2')[0].value
+                        fila.cells[2].innerHTML = document.getElementsByName('genero2')[0].value
+                        fila.cells[3].innerHTML = document.getElementsByName('plataforma2')[0].value
+                        fila.cells[4].innerHTML = document.getElementsByName('desarrolladora2')[0].value
+                        fila.cells[5].innerHTML = document.getElementsByName('anio2')[0].value
+                        fila.cells[6].innerHTML = '$' + document.getElementsByName('precio2')[0].value
+                        fila.cells[7].innerHTML = document.getElementsByName('modo2')[0].value
+                        fila.cells[8].innerHTML = `<button class='btn-view' onclick='verVideojuego(${objeto})'>VER</button>`
+                        fila.cells[9].innerHTML = `<button class='btn-delete' onclick='borrarVideojuego(${objeto})'>BORRAR</button>`
+                    }
+                })
+                $('#popUp').dialog('close')
+                limpiarInputs()
+            }).catch(reason => {
+                console.error(reason)
+            })
+        }
+
+        // ========================
+        // FUNCIONES AUXILIARES
+        // ========================
+
+        // Inserto una fila en la tabla con los datos del videojuego
+        function insertarFila(objeto, puedeEditar) {
+            var tbody = document.querySelector('tbody')
+            var fila = tbody.insertRow()
+            fila.setAttribute('id', objeto.id)
+            fila.insertCell().innerHTML = objeto.id
+            fila.insertCell().innerHTML = objeto.Titulo
+            fila.insertCell().innerHTML = objeto.Genero
+            fila.insertCell().innerHTML = objeto.Plataforma
+            fila.insertCell().innerHTML = objeto.Desarrolladora
+            fila.insertCell().innerHTML = objeto.AnioLanzamiento
+            var celdaPrecio = fila.insertCell()
+            celdaPrecio.innerHTML = '$' + objeto.Precio
+            celdaPrecio.classList.add('precio')
+            fila.insertCell().innerHTML = objeto.ModoJuego
+
+            var obj = JSON.stringify({
+                'id': objeto.id,
+                'Titulo': objeto.Titulo,
+                'Genero': objeto.Genero,
+                'Plataforma': objeto.Plataforma,
+                'Desarrolladora': objeto.Desarrolladora,
+                'AnioLanzamiento': objeto.AnioLanzamiento,
+                'Precio': objeto.Precio,
+                'ModoJuego': objeto.ModoJuego
+            })
+
+            if (puedeEditar) {
+                fila.insertCell().innerHTML = `<button class='btn-view' onclick='verVideojuego(${obj})'>VER</button>`
+                fila.insertCell().innerHTML = `<button class='btn-delete' onclick='borrarVideojuego(${obj})'>BORRAR</button>`
+            } else {
+                fila.insertCell()
+                fila.insertCell()
+            }
+            limpiarInputs()
+        }
+
+        // Abro el popUp con los datos del videojuego seleccionado
+        function verVideojuego(objeto) {
+            document.getElementsByName('id2')[0].value = objeto.id
+            document.getElementsByName('titulo2')[0].value = objeto.Titulo
+            document.getElementsByName('genero2')[0].value = objeto.Genero
+            document.getElementsByName('plataforma2')[0].value = objeto.Plataforma
+            document.getElementsByName('desarrolladora2')[0].value = objeto.Desarrolladora
+            document.getElementsByName('anio2')[0].value = objeto.AnioLanzamiento
+            document.getElementsByName('precio2')[0].value = objeto.Precio
+            document.getElementsByName('modo2')[0].value = objeto.ModoJuego
+            $('#popUp').dialog({
+                title: '► EDITAR JUEGO',
+                closeText: 'X',
+                width: 380
+            })
+        }
+
+        // Limpio los inputs del formulario y pongo el foco en título
+        function limpiarInputs() {
+            ['titulo','genero','plataforma','desarrolladora','anio','precio','modo'].forEach(id => {
+                document.getElementById(id).value = ''
+            })
+            document.getElementById('titulo').focus()
+        }
+
+        // Muestro un mensaje de validación
+        function mostrarMensaje(texto) {
+            document.getElementById('mensaje').textContent = texto
+        }
+
+        // Actualizo el contador de juegos en la colección
+        function actualizarContador() {
+            var total = document.querySelectorAll('tbody tr').length
+            document.getElementById('contador').textContent = `► ${total} JUEGO${total !== 1 ? 'S' : ''} EN LA COLECCIÓN`
+        }
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>⚔ Colección de Videojuegos ⚔</h1>
+        <p>— GESTIÓN DE BIBLIOTECA PERSONAL —</p>
+        <div id="contador">► 0 JUEGOS EN LA COLECCIÓN</div>
+    </header>
+
+    <div id="mensaje"></div>
+
+    <div class="tabla-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Género</th>
+                    <th>Plataforma</th>
+                    <th>Desarrolladora</th>
+                    <th>Año</th>
+                    <th>Precio</th>
+                    <th>Modo</th>
+                    <th colspan="2"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Las filas se cargan dinámicamente -->
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td></td>
+                    <td><input type="text" id="titulo" placeholder="Título" /></td>
+                    <td><input type="text" id="genero" placeholder="Género" /></td>
+                    <td><input type="text" id="plataforma" placeholder="Plataforma" /></td>
+                    <td><input type="text" id="desarrolladora" placeholder="Desarrolladora" /></td>
+                    <td><input type="number" id="anio" placeholder="Año" /></td>
+                    <td><input type="number" id="precio" placeholder="Precio $" /></td>
+                    <td><input type="text" id="modo" placeholder="Modo" /></td>
+                    <td colspan="2" style="text-align:center; padding: 10px;">
+                        <button class="btn-add" onclick="guardarVideojuego()">+ AGREGAR</button>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <!-- PopUp para ver y editar un videojuego -->
+    <div id="popUp">
+        <div class="popup-form">
+            <div>
+                <label>ID</label>
+                <input name="id2" type="text" readonly />
+            </div>
+            <div>
+                <label>TÍTULO</label>
+                <input name="titulo2" type="text" />
+            </div>
+            <div>
+                <label>GÉNERO</label>
+                <input name="genero2" type="text" />
+            </div>
+            <div>
+                <label>PLATAFORMA</label>
+                <input name="plataforma2" type="text" />
+            </div>
+            <div>
+                <label>DESARROLLADORA</label>
+                <input name="desarrolladora2" type="text" />
+            </div>
+            <div>
+                <label>AÑO DE LANZAMIENTO</label>
+                <input name="anio2" type="number" />
+            </div>
+            <div>
+                <label>PRECIO $</label>
+                <input name="precio2" type="number" />
+            </div>
+            <div>
+                <label>MODO DE JUEGO</label>
+                <input name="modo2" type="text" />
+            </div>
+            <button class="btn-update" onclick="actualizarVideojuego()">GUARDAR CAMBIOS</button>
+        </div>
+    </div>
+
+</body>
+</html>
