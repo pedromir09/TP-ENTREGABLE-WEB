@@ -1,33 +1,28 @@
 /* =============================================
    COLECCIÓN DE VIDEOJUEGOS — RETRO RPG STYLE
    ============================================= */
-
 /* Importa las fuentes desde Google Fonts:
    - "Press Start 2P": tipografía pixelada para títulos
    - "VT323": tipografía estilo terminal/consola para el cuerpo */
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap');
-
-/* ── VARIABLES GLOBALES ─────────────────────── */
-/* :root define variables CSS reutilizables en todo el documento */
 :root {
-    --bg:           #0d0d1a;  /* Fondo principal: azul muy oscuro casi negro */
-    --bg2:          #13132b;  /* Fondo secundario: un poco más claro */
-    --panel:        #1a1a35;  /* Color de paneles/tarjetas */
-    --panel2:       #12122a;  /* Color de paneles secundarios (cabecera/pie de tabla) */
-    --border:       #3a3a6a;  /* Borde normal: azul grisáceo */
-    --border-gold:  #c8a840;  /* Borde dorado para destacar elementos */
-    --border-light: #5a5aaa;  /* Borde claro azulado */
-    --gold:         #f0c040;  /* Color dorado principal (textos, íconos) */
-    --gold2:        #d4a030;  /* Dorado más oscuro (fondo de botón agregar) */
-    --green:        #40ff80;  /* Verde brillante (precios) */
-    --red:          #ff4060;  /* Rojo brillante (errores, botón borrar) */
-    --blue:         #60aaff;  /* Azul brillante (botón ver, contador) */
-    --text:         #e8e0d0;  /* Color de texto principal: blanco cálido */
-    --text-dim:     #9090b8;  /* Texto atenuado: gris azulado */
-    --shadow-gold:  rgba(200, 168, 64, 0.4);   /* Sombra/brillo dorado semitransparente */
-    --shadow-blue:  rgba(96, 170, 255, 0.3);   /* Sombra/brillo azul semitransparente */
+    --bg:           #0d0d1a;  
+    --bg2:          #13132b;  
+    --panel:        #1a1a35;  
+    --panel2:       #12122a;  
+    --border:       #3a3a6a;  
+    --border-gold:  #c8a840;  
+    --border-light: #5a5aaa;  
+    --gold:         #f0c040;  
+    --gold2:        #d4a030;  
+    --green:        #40ff80;  
+    --red:          #ff4060;  
+    --blue:         #60aaff;  
+    --text:         #e8e0d0;  
+    --text-dim:     #9090b8;  
+    --shadow-gold:  rgba(200, 168, 64, 0.4);   
+    --shadow-blue:  rgba(96, 170, 255, 0.3);   
 }
-
 /* Reseteo universal: elimina márgenes y paddings por defecto del navegador.
    box-sizing: border-box hace que el padding y borde se incluyan dentro del ancho total */
 * {
@@ -35,138 +30,106 @@
     padding: 0;
     box-sizing: border-box;
 }
-
-/* ── BODY ───────────────────────────────────── */
 body {
-    background-color: var(--bg);        /* Fondo oscuro definido en variables */
-    color: var(--text);                 /* Color de texto global */
-    font-family: 'VT323', monospace;    /* Fuente retro como tipografía base */
-    font-size: 18px;                    /* Tamaño base del texto */
-    min-height: 100vh;                  /* Ocupa al menos toda la altura de la pantalla */
-    padding: 30px 20px;                 /* Espaciado interno: 30px arriba/abajo, 20px lados */
-
-    /* Tres capas de fondo superpuestas: */
+    background-color: var(--bg);        
+    color: var(--text);                 
+    font-family: 'VT323', monospace;    
+    font-size: 18px;                    
+    min-height: 100vh;                  
+    padding: 30px 20px;                 
     background-image:
-        /* 1) Gradiente elíptico azulado sutil en la parte superior (efecto de luz) */
         radial-gradient(ellipse at 50% 0%, rgba(96, 170, 255, 0.08) 0%, transparent 60%),
-        /* 2) Líneas horizontales muy tenues (efecto scanline CRT) */
         linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
-        /* 3) Líneas verticales muy tenues (forma grilla de puntos) */
         linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
-
-    /* La grilla de puntos tiene celdas de 4x4px */
     background-size: 100% 100%, 4px 4px, 4px 4px;
-
-    /* Cursor personalizado: una cruz dorada tipo mira/RPG dibujada en SVG inline */
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='6' y='0' width='4' height='16' fill='%23c8a840'/%3E%3Crect x='0' y='6' width='16' height='4' fill='%23c8a840'/%3E%3C/svg%3E") 8 8, crosshair;
-    /*                                                                                                                                                                                                                                         ↑hotspot X, ↑hotspot Y, fallback si falla el SVG */
 }
-
-/* ── ENCABEZADO ─────────────────────────────── */
 header {
-    text-align: center;      /* Centra todo el contenido del header */
-    margin-bottom: 32px;     /* Espacio debajo del header */
-    position: relative;      /* Necesario para posicionar los pseudo-elementos ::before y ::after */
+    text-align: center;      
+    margin-bottom: 32px;     
+    position: relative;      
 }
-
-/* Decoración superior e inferior del header: líneas de caracteres tipo RPG (══════) */
 header::before,
 header::after {
-    content: '══════════════════════════════════════'; /* Texto decorativo con caracteres de caja */
-    display: block;                   /* Lo muestra como bloque (en su propia línea) */
-    color: var(--border-gold);        /* Color dorado */
-    font-family: 'VT323', monospace;  /* Fuente retro */
+    content: '══════════════════════════════════════'; 
+    display: block;                   
+    color: var(--border-gold);        
+    font-family: 'VT323', monospace;  
     font-size: 20px;
-    letter-spacing: 2px;              /* Espaciado entre caracteres */
-    opacity: 0.6;                     /* Un poco transparente para que no compita con el título */
+    letter-spacing: 2px;              
+    opacity: 0.6;                     
 }
-
 header h1 {
-    font-family: 'Press Start 2P', monospace; /* Fuente pixelada para el título principal */
+    font-family: 'Press Start 2P', monospace; 
     font-size: 1.1rem;
-    font-weight: 400;                         /* Sin negrita (la fuente ya es llamativa) */
-    color: var(--gold);                       /* Color dorado */
-    text-transform: uppercase;                /* Texto en mayúsculas */
-    letter-spacing: 3px;                      /* Espaciado amplio entre letras */
+    font-weight: 400;                         
+    color: var(--gold);                       
+    text-transform: uppercase;                
+    letter-spacing: 3px;                      
     text-shadow:
-        0 0 10px var(--shadow-gold),          /* Halo dorado interno */
-        0 0 20px var(--shadow-gold),          /* Halo dorado externo (efecto glow) */
-        3px 3px 0px #5a3a00;                  /* Sombra sólida desplazada: efecto 3D pixel */
+        0 0 10px var(--shadow-gold),          
+        0 0 20px var(--shadow-gold),          
+        3px 3px 0px #5a3a00;                  
     padding: 14px 0 10px;
-    animation: titleFlicker 6s infinite;      /* Aplica la animación de parpadeo suave */
+    animation: titleFlicker 6s infinite;      
 }
-
-/* Animación: el título parpadea levemente cada 6 segundos simulando una pantalla CRT */
 @keyframes titleFlicker {
-    0%, 95%, 100% { opacity: 1; }    /* Casi siempre visible */
-    96%            { opacity: 0.85; } /* Leve bajada de opacidad */
-    97%            { opacity: 1; }    /* Vuelve a completo */
-    98%            { opacity: 0.9; }  /* Otro parpadeo suave */
+    0%, 95%, 100% { opacity: 1; }    
+    96%            { opacity: 0.85; } 
+    97%            { opacity: 1; }    
+    98%            { opacity: 0.9; }  
 }
-
 header p {
-    color: var(--text-dim);   /* Texto atenuado (subtítulo) */
+    color: var(--text-dim);   
     font-size: 16px;
-    letter-spacing: 4px;      /* Espaciado amplio para look retro */
+    letter-spacing: 4px;      
     margin-top: 4px;
 }
-
-/* Contador de juegos en la colección */
 #contador {
     font-family: 'Press Start 2P', monospace;
     font-size: 0.55rem;
     color: var(--blue);
     letter-spacing: 1px;
     margin-top: 10px;
-    text-shadow: 0 0 8px var(--shadow-blue); /* Efecto glow azul */
+    text-shadow: 0 0 8px var(--shadow-blue); 
 }
-
-/* ── MENSAJE DE VALIDACIÓN ──────────────────── */
 #mensaje {
     text-align: center;
     font-family: 'Press Start 2P', monospace;
     font-size: 0.55rem;
-    color: var(--red);          /* Rojo para indicar error */
-    height: 22px;               /* Altura fija para que no mueva el layout al aparecer/desaparecer */
+    color: var(--red);          
+    height: 22px;               
     margin-bottom: 8px;
     letter-spacing: 1px;
-    animation: blink 1s step-end infinite; /* Parpadeo constante estilo alerta retro */
+    animation: blink 1s step-end infinite; 
 }
-
-/* Animación de parpadeo binario (on/off sin transición suave, por eso step-end) */
 @keyframes blink {
     0%, 100% { opacity: 1; }
     50%       { opacity: 0; }
 }
-
-/* ── CONTENEDOR DE LA TABLA ─────────────────── */
 .tabla-wrapper {
-    max-width: 1200px;           /* Ancho máximo */
-    margin: 0 auto;              /* Centra horizontalmente */
-    border: 3px solid var(--border-gold);    /* Borde dorado exterior */
-    outline: 2px solid var(--border);        /* Contorno adicional para el efecto de marco doble */
-    outline-offset: 3px;                     /* Separa el contorno del borde */
-    background: var(--panel);               /* Fondo del panel */
+    max-width: 1200px;           
+    margin: 0 auto;              
+    border: 3px solid var(--border-gold);    
+    outline: 2px solid var(--border);        
+    outline-offset: 3px;                     
+    background: var(--panel);               
     box-shadow:
-        0 0 0 6px var(--bg),                 /* Capa de fondo entre el borde y el outline */
-        0 0 30px rgba(200, 168, 64, 0.15),   /* Resplandor dorado exterior difuso */
-        inset 0 0 60px rgba(0,0,0,0.4);      /* Sombra interior para dar profundidad */
-    position: relative;                      /* Para posicionar los rombos de esquina */
+        0 0 0 6px var(--bg),                 
+        0 0 30px rgba(200, 168, 64, 0.15),   
+        inset 0 0 60px rgba(0,0,0,0.4);      
+    position: relative;                      
 }
-
-/* Rombo decorativo en la esquina superior izquierda (◆) */
 .tabla-wrapper::before {
     content: '◆';
     position: absolute;
-    top: -1px; left: -1px;    /* Lo ubica justo en la esquina */
+    top: -1px; left: -1px;    
     color: var(--gold);
     font-size: 12px;
     line-height: 1;
     padding: 2px;
-    background: var(--bg);    /* Tapa el borde debajo del rombo */
+    background: var(--bg);    
 }
-
-/* Rombo decorativo en la esquina superior derecha (◆) */
 .tabla-wrapper::after {
     content: '◆';
     position: absolute;
@@ -177,20 +140,14 @@ header p {
     padding: 2px;
     background: var(--bg);
 }
-
-/* ── TABLA ──────────────────────────────────── */
 table {
-    width: 100%;               /* Ocupa todo el ancho del contenedor */
-    border-collapse: collapse; /* Elimina el espacio doble entre celdas */
+    width: 100%;               
+    border-collapse: collapse; 
 }
-
-/* Fila del encabezado */
 thead tr {
-    background: var(--panel2);                    /* Fondo más oscuro para destacar el header */
-    border-bottom: 3px solid var(--border-gold);  /* Línea dorada separadora */
+    background: var(--panel2);                    
+    border-bottom: 3px solid var(--border-gold);  
 }
-
-/* Celdas del encabezado */
 thead th {
     font-family: 'Press Start 2P', monospace;
     font-size: 0.55rem;
@@ -201,174 +158,135 @@ thead th {
     text-align: left;
     text-transform: uppercase;
 }
-
-/* Filas del cuerpo de la tabla */
 tbody tr {
-    border-bottom: 1px solid var(--border);  /* Línea separadora sutil entre filas */
-    transition: background 0.15s;            /* Transición suave al hacer hover */
-    animation: fadeInRow 0.3s ease;          /* Animación de entrada al agregar una fila */
+    border-bottom: 1px solid var(--border);  
+    transition: background 0.15s;            
+    animation: fadeInRow 0.3s ease;          
 }
-
-/* Efecto hover sobre las filas */
 tbody tr:hover {
-    background: rgba(200, 168, 64, 0.07); /* Leve tinte dorado de fondo */
-    border-color: var(--border-gold);      /* Borde inferior dorado en hover */
+    background: rgba(200, 168, 64, 0.07); 
+    border-color: var(--border-gold);      
 }
-
-/* Flecha ► que aparece antes de la primera celda al hacer hover (selector RPG) */
 tbody tr:hover td:first-child::before {
     content: '► ';
     color: var(--gold);
     font-size: 14px;
 }
-
-/* Celdas del cuerpo */
 tbody td {
     padding: 10px 12px;
     color: var(--text);
     font-size: 17px;
 }
-
-/* Celda de precio: resaltada en verde con fuente pixelada */
 tbody td.precio {
     color: var(--green);
     font-family: 'Press Start 2P', monospace;
     font-size: 0.55rem;
     letter-spacing: 1px;
 }
-
-/* ── PIE DE TABLA / FORMULARIO ──────────────── */
 tfoot tr {
-    background: var(--panel2);                  /* Mismo fondo oscuro que el thead */
-    border-top: 3px solid var(--border-gold);   /* Línea dorada separadora superior */
+    background: var(--panel2);                  
+    border-top: 3px solid var(--border-gold);   
 }
-
 tfoot td {
-    padding: 10px 6px; /* Espaciado interno de las celdas del pie */
+    padding: 10px 6px; 
 }
-
-/* ── INPUTS DE TEXTO Y NÚMERO ───────────────── */
 input[type="text"],
 input[type="number"] {
-    background: var(--bg);               /* Fondo negro azulado */
-    border: 2px solid var(--border);     /* Borde gris azulado */
-    color: var(--text);                  /* Texto blanco cálido */
+    background: var(--bg);               
+    border: 2px solid var(--border);     
+    color: var(--text);                  
     font-family: 'VT323', monospace;
     font-size: 17px;
     padding: 6px 8px;
-    width: 100%;                         /* Ocupa todo el ancho disponible */
-    outline: none;                       /* Elimina el outline azul del navegador */
-    transition: border-color 0.15s, box-shadow 0.15s; /* Transición suave al enfocar */
-    border-radius: 0;                    /* Sin redondeo: look cuadrado retro */
+    width: 100%;                         
+    outline: none;                       
+    transition: border-color 0.15s, box-shadow 0.15s; 
+    border-radius: 0;                    
 }
-
-/* Estado focus (cuando el usuario hace clic en el input) */
 input[type="text"]:focus,
 input[type="number"]:focus {
-    border-color: var(--border-gold);        /* Borde dorado al enfocar */
-    box-shadow: 0 0 8px var(--shadow-gold);  /* Resplandor dorado */
-    color: var(--gold);                      /* Texto dorado al escribir */
+    border-color: var(--border-gold);        
+    box-shadow: 0 0 8px var(--shadow-gold);  
+    color: var(--gold);                      
 }
-
-/* Placeholder (texto de ayuda dentro del input vacío) */
 input::placeholder {
-    color: var(--text-dim); /* Gris azulado atenuado */
+    color: var(--text-dim); 
     font-size: 15px;
 }
-
-/* ── BOTONES ────────────────────────────────── */
 button {
     font-family: 'Press Start 2P', monospace;
     font-size: 0.5rem;
     font-weight: 400;
     letter-spacing: 1px;
-    border: 2px solid;       /* El color del borde lo define cada variante */
-    border-radius: 0;        /* Sin redondeo: estética pixelada */
+    border: 2px solid;       
+    border-radius: 0;        
     cursor: pointer;
     padding: 7px 10px;
     text-transform: uppercase;
-    transition: all 0.1s;    /* Transición rápida para el efecto de presionado */
+    transition: all 0.1s;    
     position: relative;
-    box-shadow: 3px 3px 0px rgba(0,0,0,0.6); /* Sombra desplazada: simula botón 3D pixel */
+    box-shadow: 3px 3px 0px rgba(0,0,0,0.6); 
 }
-
-/* Efecto al hacer clic: el botón se "hunde" desplazándose 2px y achicando la sombra */
 button:active {
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0px rgba(0,0,0,0.6);
 }
-
-/* Botón AGREGAR: fondo dorado oscuro con borde dorado */
 .btn-add {
     background: var(--gold2);
-    color: #0d0d1a;           /* Texto oscuro para contraste sobre fondo dorado */
+    color: #0d0d1a;           
     border-color: var(--gold);
 }
 .btn-add:hover {
-    background: var(--gold);  /* Dorado más brillante al pasar el mouse */
-    box-shadow: 3px 3px 0px #5a3a00, 0 0 12px var(--shadow-gold); /* Sombra marrón + glow dorado */
+    background: var(--gold);  
+    box-shadow: 3px 3px 0px #5a3a00, 0 0 12px var(--shadow-gold); 
 }
-
-/* Botón VER: transparente con texto y borde azul */
 .btn-view {
     background: transparent;
     color: var(--blue);
     border-color: var(--blue);
-    margin-right: 4px;        /* Pequeño espacio a la derecha antes del botón borrar */
+    margin-right: 4px;        
 }
 .btn-view:hover {
-    background: rgba(96, 170, 255, 0.15); /* Leve tinte azul de fondo */
+    background: rgba(96, 170, 255, 0.15); 
     box-shadow: 3px 3px 0px #001a40, 0 0 10px var(--shadow-blue);
 }
-
-/* Botón BORRAR: transparente con texto y borde rojo */
 .btn-delete {
     background: transparent;
     color: var(--red);
     border-color: var(--red);
 }
 .btn-delete:hover {
-    background: rgba(255, 64, 96, 0.15); /* Leve tinte rojo de fondo */
+    background: rgba(255, 64, 96, 0.15); 
     box-shadow: 3px 3px 0px #400010;
 }
-
-/* Botón GUARDAR CAMBIOS: rojo sólido, ancho completo */
 .btn-update {
     background: var(--red);
     color: white;
-    border-color: #ff8090;   /* Borde rojo más claro */
-    width: 100%;             /* Ocupa todo el ancho del popup */
+    border-color: #ff8090;   
+    width: 100%;             
     padding: 10px;
     margin-top: 8px;
     box-shadow: 3px 3px 0px #400010;
 }
 .btn-update:hover {
-    background: #ff5575;     /* Rojo más brillante en hover */
+    background: #ff5575;     
     box-shadow: 3px 3px 0px #400010, 0 0 12px rgba(255, 64, 96, 0.4);
 }
-
-/* ── POPUP / DIALOG (sobreescribe estilos de jQuery UI) ──── */
-
-/* Contenido interno del popup: fondo oscuro, sin bordes ni padding extra de jQuery */
 #popUp {
-    background: var(--panel) !important;   /* !important para pisar los estilos de jQuery UI */
+    background: var(--panel) !important;   
     border: none !important;
     padding: 20px !important;
-    overflow-x: hidden;                    /* Oculta scroll horizontal si algo se desborda */
+    overflow-x: hidden;                    
 }
-
-/* Ventana dialog completa */
 .ui-dialog {
     background: var(--panel) !important;
     border: 3px solid var(--border-gold) !important;
     outline: 2px solid var(--border) !important;
     outline-offset: 3px !important;
-    border-radius: 0 !important;                          /* Sin redondeo */
-    box-shadow: 6px 6px 0px #000, 0 0 30px var(--shadow-gold) !important; /* Sombra pixel + glow */
+    border-radius: 0 !important;                          
+    box-shadow: 6px 6px 0px #000, 0 0 30px var(--shadow-gold) !important; 
     font-family: 'VT323', monospace !important;
 }
-
-/* Barra de título del dialog */
 .ui-dialog-titlebar {
     background: var(--panel2) !important;
     border-bottom: 2px solid var(--border-gold) !important;
@@ -379,8 +297,6 @@ button:active {
     letter-spacing: 2px !important;
     padding: 10px 14px !important;
 }
-
-/* Botón X de cierre del dialog */
 .ui-dialog-titlebar-close {
     color: var(--red) !important;
     background: transparent !important;
@@ -388,24 +304,18 @@ button:active {
     border-radius: 0 !important;
 }
 .ui-dialog-titlebar-close:hover {
-    background: rgba(255, 64, 96, 0.2) !important; /* Tinte rojo suave al hover */
+    background: rgba(255, 64, 96, 0.2) !important; 
 }
-
-/* Área de contenido del dialog */
 .ui-dialog-content {
     background: var(--panel) !important;
     color: var(--text) !important;
 }
-
-/* ── FORMULARIO DENTRO DEL POPUP ────────────── */
 .popup-form {
-    display: flex;           /* Layout en columna */
+    display: flex;           
     flex-direction: column;
-    gap: 10px;               /* Espacio entre cada campo */
-    min-width: 300px;        /* Ancho mínimo del formulario */
+    gap: 10px;               
+    min-width: 300px;        
 }
-
-/* Etiquetas del formulario */
 .popup-form label {
     font-family: 'Press Start 2P', monospace;
     font-size: 0.5rem;
@@ -414,8 +324,6 @@ button:active {
     display: block;
     margin-bottom: 4px;
 }
-
-/* Inputs dentro del popup */
 .popup-form input {
     background: var(--bg);
     border: 2px solid var(--border);
@@ -432,24 +340,16 @@ button:active {
     border-color: var(--border-gold);
     color: var(--gold);
 }
-
-/* Input de solo lectura (ej: ID autogenerado, no editable) */
 .popup-form input[readonly] {
-    color: var(--text-dim);      /* Texto atenuado para indicar que no es editable */
-    cursor: not-allowed;         /* Cursor de "prohibido" */
-    border-color: var(--border); /* Borde normal sin highlight */
+    color: var(--text-dim);      
+    cursor: not-allowed;         
+    border-color: var(--border); 
 }
-
-/* ── ANIMACIONES ────────────────────────────── */
-
-/* Animación de entrada para nuevas filas: desliza desde la izquierda con fade */
 @keyframes fadeInRow {
-    from { opacity: 0; transform: translateX(-8px); } /* Empieza invisible y desplazada */
-    to   { opacity: 1; transform: translateX(0); }    /* Termina visible en posición normal */
+    from { opacity: 0; transform: translateX(-8px); } 
+    to   { opacity: 1; transform: translateX(0); }    
 }
-
-/* ── SCROLLBAR PERSONALIZADA (solo navegadores WebKit: Chrome, Edge, Safari) ── */
-::-webkit-scrollbar        { width: 8px; }                               /* Ancho de la barra */
-::-webkit-scrollbar-track  { background: var(--bg); border-left: 1px solid var(--border); } /* Carril */
-::-webkit-scrollbar-thumb  { background: var(--border-gold); }           /* Control deslizable dorado */
-::-webkit-scrollbar-thumb:hover { background: var(--gold); }             /* Más brillante al hover */
+::-webkit-scrollbar        { width: 8px; }                               
+::-webkit-scrollbar-track  { background: var(--bg); border-left: 1px solid var(--border); } 
+::-webkit-scrollbar-thumb  { background: var(--border-gold); }           
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
